@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html xml:lang="zh-Hans" lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover,user-scalable=no">
+    <title>网页定时刷新 - 网页在线定时刷新工具</title>
+    <meta name="Keywords" content="网页定时刷新、网页刷新、网址定时刷新">
+    <meta name="description" content="">
+    <meta name="renderer" content="webkit">
+        <meta property="og:title" content="网页定时刷新 - 网页在线定时刷新工具">
+    <meta property="og:description" content="">
+    <meta property="og:type" content="article">
+    <script src="jquery-2.2.4.min.js"></script>
+    <link rel="stylesheet" href="layui.css">
+    <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="aitoollist.css">
+        <script src="layui.js"></script>
+
+            </head>
+<body class="clear">
+        <style>
+#frame{
+    width: 100%; 
+    height: 22.5rem; 
+    padding: 0.5rem; 
+    border: 1px solid #a0e5c6;
+    margin-top: 0.5rem; 
+}
+.gons{
+    display: block;
+}
+.gons_no,.gons_two{
+    display: none;
+}
+.layui-btn+.layui-btn{
+    margin-left: 0;
+    margin-top: 0.5rem; 
+}
+.rest{
+    color: #34495e;
+    border: 1px solid #a0e5c6;
+    background: #f8fafe;
+    border-radius: 3px;
+    padding: 0.75rem;
+}
+.night .rest{
+    border: 1px solid #444;
+    background-color: #181a1b;
+}
+.rest_ul{
+    font-size: 0.6rem;
+    max-height: 10rem;
+    overflow-y: scroll;
+}
+.rest_ul::-webkit-scrollbar {
+    width: 2px;
+    height: 2px
+}
+.rest_ul::-webkit-scrollbar-thumb {
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    border-radius: 7px;
+    background: #e8e8fd;
+}
+.rest_ul::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(134,144,156);
+}
+.rest_ul b{
+    font-weight: unset;
+    margin-right: 0.75rem;
+    color: green;
+}
+.rest_ul span{
+    margin: 0 0.25rem;
+    color: #F44336;
+}
+.night .rest_ul{
+    color:#ddd;
+}
+
+.night #frame{
+    border:1px solid #444;
+}
+</style>
+<script>document.write(function(a){a=unescape(a);var c=String.fromCharCode(a.charCodeAt(0)-a.length);for(var i=1;i<a.length;i++){c+=String.fromCharCode(a.charCodeAt(i)-c.charCodeAt(i-1))}return c}("%u0620%A0%CD%DF%96%83%CF%CD%D4%E6%B0_%8E%CD%DA%EE%DE%96%93%D5%E1%DF%8D%8C%CD%DA%EE%DE%96%93%D5%E1%DF%9A%9D%D1%CF%D3%85%89%D7%8E%8C%CD%DA%DF%D3%CF%97U%84%99%9A%C8%C4%C7%CB%CA%CB%9AV%60H*@@@%5C%A0%CD%DF%96%83%CF%CD%D4%E6%B0_%8E%CD%DA%EE%DE%96%93%D5%E1%DF%9A%96%DD%D9%D2%8D%86%C7%93%97%96hn%9A%98eR%60H*@@@@@@@%5C%A8%CD%C3%C7%D1%8C%83%CF%CD%D4%E6%B0_%8E%CD%DA%EE%DE%96%93%D5%E1%DF%9A%99%CD%C3%C7%D1%8E%60%u8FD1%uE0F8%uD0B6%uD691%u577Ck%9B%CD%C3%C7%D1%AAH*@@@@@@@%5C%A0%CD%DF%96%83%CF%CD%D4%E6%B0_%8E%CD%DA%EE%DE%96%96%D7%DE%E5%E9%A1%8F%CE%DB%D2%CE%8B%86%C9%9Ahi%9C%9Dp%9D%C8%84%60H*@@@@@@@@@@@%5C%A5%D7%DE%E5%E9%94%94%ED%E9%D5%A2_%96%D9%DD%EC%96B%89%CD%A1_%97%E7%DE%8EB%90%DC%CD%C4%C8%CD%D7%DB%D0%C9%D7%AF_%u9722%u2081%uDBB8%uB7E7%uDC34%uF5D5%uD691%uEFB5%uEFA5%uAE70%u5762B%81%D6%E9%E3%D2%D2%DC%DD%DC%D1%D9%D9%A2_%91%D5%CC%88B%96%D7%CD%E1%DA%A2_DB%83%CF%CD%D4%E6%B0_%8E%CD%DA%EE%DE%96%96%D7%DE%E5%E9%96%60H*@@@@@@@%5Ck%93%CD%DF%B4H*@@@%5Ck%93%CD%DF%B4H*@@@%5C%A0%CD%DF%96%83%CF%CD%D4%E6%B0_%8E%CD%DA%EE%DE%96%93%D5%E1%DF%9A%96%DD%D9%D2%8D%86%C7%93%97%96hn%9A%98eR%60H*@@@@@@@%5C%A8%CD%C3%C7%D1%8C%83%CF%CD%D4%E6%B0_%8E%CD%DA%EE%DE%96%93%D5%E1%DF%9A%99%CD%C3%C7%D1%8E%60%u5275%uB7E7%uFE41%u0C18%u73C3k%9B%CD%C3%C7%D1%AAH*@@@@@@@%5C%A0%CD%DF%96%83%CF%CD%D4%E6%B0_%8E%CD%DA%EE%DE%96%96%D7%DE%E5%E9%A1%8F%CE%DB%D2%CE%8B%86%C9%9Ahi%9C%9Dp%9D%C8%84%60H*@@@@@@@@@@@%5C%A5%D7%DE%E5%E9%94%94%ED%E9%D5%A2_%96%D9%DD%EC%96B%89%CD%A1_%96%DD%D6%D2%87B%90%DC%CD%C4%C8%CD%D7%DB%D0%C9%D7%AF_%u8FB5%uE0F8%uA39C%uB7E7%uFE41%u0C18%u73A7%u4F05%uC8B7%uC80C%uA18F%uA2A2%u4F6FB%81%D6%E9%E3%D2%D2%DC%DD%DC%D1%D9%D9%A2_%91%D5%CC%88B%96%D7%CD%E1%DA%A2_WWB%83%CF%CD%D4%E6%B0_%8E%CD%DA%EE%DE%96%96%D7%DE%E5%E9%96%60H*@@@@@@@%5Ck%93%CD%DF%B4H*@@@%5Ck%93%CD%DF%B4H*@@@%5C%A0%CD%DF%96%83%CF%CD%D4%E6%B0_%8E%CD%DA%EE%DE%96%93%D5%E1%DF%9A%96%DD%D9%D2%8D%86%C7%93%97%96hn%9A%98eR%60H*@@@@@@@%5C%AF%E3%D1%CF%8E%8F%DD%D1%CF%D5%CC%CE%A8_%94%D7%CB%D8%D7%D8%DB%C7%C4%DB%DB%D3%E2%9CQKB%83%CF%CD%D4%E6%B0_%8E%CD%DA%EE%DE%96%8F%D6%E2%8E%8C%CD%DA%EE%DE%96%8F%D6%E2%9B%93%D2%E1%DE%CD%84%8C%CD%DA%EE%DE%96%8F%D6%E2%9B%9B%DD%E1%DF%CE%CD%8C%87%D6%DD%E1%93%81%9Aoic%94%9Do%98%C8%88%60%u5F3E%uB8CB%uAC02%uB7E7%u65ECk%A2%E3%D1%CF%ACH*@@@@@@@%5C%AF%E3%D1%CF%8E%8F%DD%D1%CF%D5%CC%CE%A8_%94%D7%CB%D8%D7%D8%DB%C7%D9%DB%CF%E2%DD%D7%D5%8FQKB%83%CF%CD%D4%E6%B0_%8E%CD%DA%EE%DE%96%8F%D6%E2%8E%8C%CD%DA%EE%DE%96%8F%D6%E2%9B%93%D2%E1%DE%CD%84%8C%CD%DA%EE%DE%96%8F%C9%94%9F%D7%C9%84%87%D6%DD%E1%D2%D3%EB%E6%8FR%96%C7%C6%C9%9Fji%99%92S%60%u66C0%uB6DE%uA293%uB7E7%u65ECk%A2%E3%D1%CF%ACH*@@@@@@@%5C%AF%E3%D1%CF%8E%8F%DD%D1%CF%D5%CC%CE%A8_%94%D7%CB%D8%D7%D8%DB%C7%CB%DB%D0%C5%8CQKB%83%CF%CD%D4%E6%B0_%8E%CD%DA%EE%DE%96%8F%D6%E2%8E%8C%CD%DA%EE%DE%96%8F%D6%E2%9B%93%D2%E1%DE%CD%84%8C%CD%DA%EE%DE%96%8F%C9%94%9C%E1%D3%CF%D5%CC%85%87%D6%DD%E1%D2%CD%DD%8F%85%98ci%9D%94g%9C%97cS%60%u7F11%uE632%uB996%uB7E7%uC426%uCC7B%uE20B%uFFB6%uEB05%u5F91k%A2%E3%D1%CF%ACH*@@@%5Ck%93%CD%DF%B4HFk%93%CD%DF%B4HF%A0%CD%DF%96%83%CF%CD%D4%E6%B0_%94%D7%D8%E7%94%83%CF%D1%C6%D3%92Uhil%97%96n%9D%98m%5B%60H*@@@%5C%A0%CD%DF%96%83%CF%CD%D4%E6%B0_%86%CD%DF%D5%94f%96%9D%9C%C9%C7%97e%91%83%60zk%93%CD%DF%B4H*@@@%5C%B1%E1%8C%83%CF%CD%D4%E6%B0_%94%D7%D8%E7%D3%D4%E1%8C%83%96ihilmi%95%97U%60H*@@@%5Ck%A4%E1%AAHFk%93%CD%DF%B4HF%A5%CF%D8%D3%CE%D2%85%89%CD%A1_%88%D8%D3%CE%D2%87%60zk%98%CF%D8%D3%CE%D2%A3HF%A0%CD%DF%96%83%CF%CD%D4%E6%B0_%94%D7%D8%E7%E8%DD%D9%E3%93%83%C9%97ijc%95%C8%9BnY%60H*@@@%5C%AF%E3%D1%CF%8E%83%CF%CD%D4%E6%B0_%95%E3%D1%CF%CD%94f%96%9D%9C%C9%C7%97e%91%83%60%u51B1%uA001%uCDDF%u17C6%uF40F%uC190%uB82D%uB7E7%uC395%uAF5C%uA042%uCD98%u7DE7%uFF56k%A2%E3%D1%CF%ACH*@@@%5C%AC%AEo%u3032%u9B65%uC949%uAF5C%uA566%uA2D4%uAADE%uBF00%uBEA1%uD21E%uF5D5%uD691%uEFB5%u2FD7%u273D%u1827%uE7F6%uD359%uD3D6%uD6AB%uC8BB%uB7E7%u95B2%u303Ek%9F%AEH*@@@%5C%AC%AEp%u3033%uBF94%uE0F8%uD0B6%uD691%u565A%u8AD8%u0B2C%u08EF%uDBB8%uB7E7%uDC34%u0EF9%u2FD7%u0DE6%uF5D5%uD691%u564C%u6BF4%uCDF7%uE060%uD691%uE0C1%u0A7E%uEC60%uC99B%uE9F7%u21AD%uC5F0%u303Ek%9F%AEH*@@@%5C%AC%AEq%u3034%u8238%uB7E7%uFE41%u0C18%u72A1%u8AD8%u0B2C%u17E3%u2FD7%uE999%uB7E7%uDC34%u0C78%u2C88%u95A0%u8EE5%u21A5%uF7FB%uB514%uC8B7%uC80C%uA18F%uA2A2%u7F4F%u303Ek%9F%AEH*@@@%5C%AC%AEr%u3035%uC876%u2FD7%u02C5%uC28B%uA95F%uB7E7%uCBA6%u6502%u4E26%uCDF3%uD0D3%uA431%uB7E7%uF160%uEB05%u8F57%u303Ek%9F%AEH*@@@%5C%AC%AEs%u3036%u9CE9%u6C02%u6A7E%uC949%uAF5C%u9FB1%uBB85%uF920%FD%uD30D%uAF5C%u5083%u8B03%uDEF6%uC827%uC3B6%uE5EC%u02C1%uF527%u19D8%uEF98%u8F86%u303Ek%9F%AEHFk%93%CD%DF%B4H"));</script><script>
+var timer ;
+window.refresh_event = function()
+{
+    url = $('#url').val();
+    if(url.length < 10){
+        layer.msg('请输入以http://或https://开头的网址');
+        return false;
+    }
+
+    time = parseInt($('#time').val());
+    if(time < 1){
+        layer.msg('刷新频率必须大于1秒');
+    }
+
+    $('.gons_no').css('display','block');
+    $('.gons_two').css('display','block');
+    $('.gons').css('display','none');
+
+    refresh_fun(url,time)
+    timer = setInterval(function(){
+        refresh_fun(url,time);
+    }, time * 1000);
+}
+
+function refresh_fun(url,time)
+{
+  //  $('#frame').attr('src', '?url_refreshs=' + encodeURIComponent(url));
+    $('#frame').attr('src', url);
+    s = $('.rest_ul li').length;
+    now_time = '<b>'+refresh_time() + '</b>刷新第<span>'+(s + 1)+'</span>次！';
+    $('.rest_ul').append('<li>'+now_time+'</li>');
+    $(".rest_ul").scrollTop($(".rest_ul")[0].scrollHeight);
+}
+
+function refresh_time()
+{
+    var now = new Date();
+    var year = now.getFullYear();
+    var month = ('0' + (now.getMonth() + 1)).slice(-2);
+    var day = ('0' + now.getDate()).slice(-2);
+    var hours = ('0' + now.getHours()).slice(-2);
+    var minutes = ('0' + now.getMinutes()).slice(-2);
+    var seconds = ('0' + now.getSeconds()).slice(-2);
+    var formattedTime = year+'-'+month+'-'+day +' '+ hours+':'+minutes+':'+seconds;
+
+    return formattedTime;
+}
+
+window.refresh_zanting = function()
+{
+    clearInterval(timer);
+    $('.gons_no').css('display','block');
+    $('.gons').css('display','block');
+    $('.gons_two').css('display','none');
+}
+
+window.refresh_load = function()
+{
+    location.reload();
+}
+
+</script>   
+ </div>
+
+</body>
+</html>
